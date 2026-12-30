@@ -52,10 +52,6 @@ pub fn error(message: &str) {
     log(Level::Error, Level::Error, message);
 }
 
-pub fn info(message: &str) {
-    log(Level::Info, Level::Info, message);
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

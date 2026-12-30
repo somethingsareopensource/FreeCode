@@ -2,9 +2,21 @@
 name = "freecode"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.92"
 description = "A lightweight, GPU-aware, Rust-based, open-source AI coding agent."
 license = "MIT"
+
+[dependencies]
+tao = {
+    version = "0.38.1",
+    default-features = false,
+    features = ["rwh_06", "x11"],
+}
+wry = {
+    version = "0.58.3",
+    default-features = false,
+    features = ["os-webview", "x11"],
+}
 
 [[bin]]
 name = "freecode"

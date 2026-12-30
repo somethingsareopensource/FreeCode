@@ -12,6 +12,7 @@ pub enum FreeCodeError {
         source: std::io::Error,
     },
     MissingConfigDirectory,
+    Ui(String),
 }
 
 impl fmt::Display for FreeCodeError {
@@ -30,6 +31,7 @@ impl fmt::Display for FreeCodeError {
                     "could not determine the user configuration directory"
                 )
             }
+            Self::Ui(message) => write!(formatter, "{message}"),
         }
     }
 }

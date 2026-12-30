@@ -10,8 +10,7 @@ FreeCode - a lightweight, provider-agnostic AI coding agent
 Usage:
   freecode [--help | --version]
 
-The application foundation is under development. No AI provider or model is
-bundled with FreeCode.";
+Starts the FreeCode desktop interface. No AI provider or model is bundled.";
 
 pub fn run(args: impl IntoIterator<Item = OsString>) -> Result<(), FreeCodeError> {
     let mut args = args.into_iter();
@@ -46,10 +45,12 @@ pub fn run(args: impl IntoIterator<Item = OsString>) -> Result<(), FreeCodeError
         logging::Level::Info,
         &format!("FreeCode {} initialized", env!("CARGO_PKG_VERSION")),
     );
-    logging::info(
-        "Phase 1 foundation only; desktop UI and AI integrations are not implemented yet.",
+    logging::log(
+        config.log_level,
+        logging::Level::Info,
+        "Desktop interface started; provider and agent features are not implemented yet.",
     );
-    Ok(())
+    crate::ui::run()
 }
 
 #[cfg(test)]

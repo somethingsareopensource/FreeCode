@@ -2,6 +2,7 @@ mod app;
 mod config;
 mod error;
 mod logging;
+mod ui;
 
 use std::process::ExitCode;
 

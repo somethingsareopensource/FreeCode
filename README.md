@@ -9,18 +9,20 @@ project access, or sandbox capability is bundled or implied by this foundation.
 
 ## Project status
 
-**Initial development — Phase 1 foundation.** The current binary provides
-startup, command-line help/version output, bounded configuration parsing,
-basic error reporting, and severity-filtered logging. It does not
-yet provide a desktop window, provider integration, agent execution,
+**Initial development — Phase 2 embedded interface.** The current binary
+provides a Rust-managed Wry/Tao desktop window with an embedded, static chat
+shell and a UI-only Settings view, plus command-line help/version output,
+bounded configuration parsing, basic error reporting, and severity-filtered
+logging. It does not yet provide provider integration, agent execution,
 filesystem tools, terminal execution, GPU discovery, or sandboxing.
 
 ## Principles
 
 - **Provider freedom:** no proprietary or bundled model is required.
 - **Rust core:** application and security logic remain in Rust.
-- **Embedded UI:** future HTML, CSS, and JavaScript are to be embedded in Rust
-  modules and delivered through a Rust-controlled native webview.
+- **Embedded UI:** HTML, CSS, and JavaScript are embedded in Rust modules and
+  delivered through a Rust-controlled native webview; no Node.js runtime is
+  used.
 - **Resource bounds:** agent iterations and retained tool output have explicit
   configuration limits; future background work must also be bounded.
 - **User control:** planned tool execution and sandbox permissions are enforced
@@ -31,22 +33,23 @@ filesystem tools, terminal execution, GPU discovery, or sandboxing.
 ## Architecture assessment
 
 The repository was initially empty. Stable Rust and Cargo are available in the
-development environment. It is Linux x86_64; no WebKit/GTK development packages
-were detected, so a native webview build cannot be validated here yet.
+development environment. The desktop shell uses Wry for the native webview and
+Tao for the window/event loop. On Linux, building requires GTK 3 and WebKitGTK
+4.1 development packages. HTML, CSS, and JavaScript are embedded in
+`src/ui/layout.rs`; navigation only switches local panels and does not invoke
+backend operations.
 
-The current foundation deliberately has no third-party crate dependencies.
-For the embedded desktop shell, **Wry with a Rust-managed window/event loop** is
-the current direction: it avoids a Node.js runtime and permits frontend source
-to originate inside Rust modules. Its platform dependencies and cross-platform
-builds must be verified before that phase is considered complete. Provider
-adapters should remain independent behind a shared Rust interface; local model
-execution will be delegated to external inference services. SQLite and an
-operating-system credential store are candidates for later phases, not present
-capabilities.
+Provider adapters should remain independent behind a shared Rust interface;
+local model execution will be delegated to external inference services. SQLite
+and an operating-system credential store are candidates for later phases, not
+present capabilities. Cross-platform builds still need verification on macOS
+and Windows.
 
 ## Build and run
 
-Requires a stable Rust toolchain.
+Requires stable Rust 1.92 or newer. Linux builds also need GTK 3 and WebKitGTK
+4.1 development packages (for Ubuntu, `libgtk-3-dev` and
+`libwebkit2gtk-4.1-dev`).
 
 ```sh
 cargo test
@@ -54,8 +57,8 @@ cargo run -- --help
 cargo run
 ```
 
-`cargo run` initializes the Phase 1 foundation and exits; it does not open a
-desktop window yet.
+`cargo run` opens the desktop interface. The UI is a shell only: it does not
+send AI requests, store conversations, or access project files.
 
 ## Configuration
 
@@ -97,8 +100,10 @@ sandbox. Until then, do not treat FreeCode as a code execution environment.
 ## Roadmap
 
 1. **Foundation:** startup, configuration, logging, errors, basic application
-   shell. In progress.
+   shell. Complete.
 2. **Embedded interface:** Rust-controlled native webview and Rust-embedded UI.
+   Basic static shell complete; backend-bound interface behavior is not yet
+   implemented.
 3. **Providers:** real OpenAI-compatible requests, authentication, and
    streaming.
 4. **Local inference:** configurable external endpoints and verified backend
@@ -118,4 +123,5 @@ Only the capabilities listed in **Project status** are implemented.
 Contributions should preserve the Rust-only application core, embedded frontend
 source requirement, bounded resource usage, provider neutrality, and truthful
 security/capability reporting. FreeCode is licensed under the MIT License; see
-[`LICENSE`](LICENSE).
+[`LICENSE`](LICENSE). The Wry and Tao crates are dual-licensed MIT or Apache-2.0;
+transitive dependencies retain their respective licenses.
